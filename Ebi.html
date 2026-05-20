@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Untuk Ebi ❤️</title>
+
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial;
+    background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  /* 🌙 bulan */
+  .moon{
+    position:absolute;
+    top:60px;
+    right:80px;
+    width:120px;
+    height:120px;
+    background:#f5f3ce;
+    border-radius:50%;
+    box-shadow:0 0 40px rgba(255,255,200,0.6);
+  }
+
+  /* ✨ bintang */
+  .star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+  }
+
+  @keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+  }
+
+  /* 💌 container */
+  .card{
+    position:relative;
+    z-index:2;
+    background:rgba(0,0,0,0.6);
+    padding:25px;
+    border-radius:15px;
+    max-width:650px;
+    text-align:center;
+    color:white;
+    backdrop-filter:blur(6px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  /* 📩 surat */
+  .letter{
+    display:none;
+    margin-top:15px;
+  }
+
+  .letter.open{
+    display:block;
+    animation:fadeIn 1s ease;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:scale(0.95);}
+    to{opacity:1; transform:scale(1);}
+  }
+
+  h3{color:#ffb6c1;}
+
+  /* 💖 hati jatuh */
+  .heart{
+    position:absolute;
+    top:-10px;
+    color:#ff4d6d;
+    font-size:18px;
+    animation:fall linear forwards;
+  }
+
+  @keyframes fall{
+    to{
+      transform:translateY(110vh);
+      opacity:0;
+    }
+  }
+
+  /* tombol */
+  button{
+    margin-top:10px;
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+  }
+
+  .music-btn{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🌙 -->
+<div class="moon"></div>
+
+<!-- ✨ -->
+<div class="star" style="top:20%;left:15%"></div>
+<div class="star" style="top:30%;left:70%"></div>
+<div class="star" style="top:10%;left:40%"></div>
+<div class="star" style="top:50%;left:20%"></div>
+<div class="star" style="top:65%;left:80%"></div>
+
+<!-- 💌 card -->
+<div class="card">
+  <h2>Untuk Ebi ❤️</h2>
+
+  <button onclick="toggleLetter()">📩 Buka Surat</button>
+
+  <div class="letter" id="letter">
+    <p>Hai Ebi, sebentar lagi kita ketemu...</p>
+    <p>Selama setahun ini udah banyak hal yang kita lalui walaupun kita ga hadir langsung satu sama lain.</p>
+    <p>Terimakasih sudah bertahan sejauh ini...</p>
+    <p>Ebi jaga kesehatan yaa, semangat jalanin hari-harinya sayangg.</p>
+    <h3>I Love You So Much Ebi ❤️ :)</h3>
+  </div>
+</div>
+
+<!-- 🎵 musik -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6b6b1b3.mp3?filename=romantic-piano-ambient-110397.mp3">
+</audio>
+
+<button class="music-btn" onclick="start()">💖 Mulai Musik & Hati</button>
+
+<script>
+const music = document.getElementById("music");
+const letter = document.getElementById("letter");
+
+function start(){
+  music.play();
+  setInterval(createHeart, 300);
+}
+
+function toggleLetter(){
+  letter.classList.toggle("open");
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (10 + Math.random()*20) + "px";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+</script>
+
+</body>
+</html>
